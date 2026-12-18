@@ -68,7 +68,8 @@ identity:
   # GitHub logins whose pull requests carry a trusted spec.requestedBy (the Developer Hub
   # GitHub App's bot user, e.g. "my-rhdh-app[bot]"). Pull requests from anyone else are
   # checked against the author's own identity.
-  trustedSubmitters: []
+  trustedSubmitters:
+    - LoganCorderRedHat
   # Catalog groups whose members may act on any application.
-  platformAdminGroups:
+  platformAdminGroups: # demo shortcut: Developer Hub opens PRs with this account's token until a GitHub App exists (decision 1)
     - group:default/platform-admins

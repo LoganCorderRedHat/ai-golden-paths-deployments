@@ -1,12 +1,12 @@
 # Group membership for the CI ownership check (identity.membershipSource: file).
-# Session 3 replaces this with the Developer Hub catalog (Keycloak groups and users).
-# user:default/admin is the cluster's admin user, mapped to the repository owner's GitHub login so
-# pull requests opened by hand during session 2 carry a verifiable identity.
+# Must match the Developer Hub catalog (platform-config/catalog/org.yaml on the devhub-catalog branch).
+# Session 3 replaces both with Keycloak groups and users.
 users:
   - ref: user:default/admin
     github: LoganCorderRedHat
+  - ref: user:development/guest      # Developer Hub's guest sign-in (demo)
 groups:
   - ref: group:default/team-a
-    members: [user:default/admin]
+    members: [user:default/admin, user:development/guest]
   - ref: group:default/platform-admins
     members: []
