@@ -11,10 +11,10 @@ permissions:
   contents: read
 jobs:
   validate:
-    uses: LoganCorderRedHat/OpenShift_AI_Golden_Paths/.github/workflows/validate-deployments.yml@920195413ce97a930ea9f51f46653e64c04a89f8
+    uses: LoganCorderRedHat/OpenShift_AI_Golden_Paths/.github/workflows/validate-deployments.yml@c284bd261e5bf8a7afc2c5e26974bd4313c15fb9
     with:
       template-repository: LoganCorderRedHat/OpenShift_AI_Golden_Paths
-      template-ref: 920195413ce97a930ea9f51f46653e64c04a89f8
+      template-ref: c284bd261e5bf8a7afc2c5e26974bd4313c15fb9
     permissions:
       contents: write          # auto-merge job only; the validate job runs read-only
       pull-requests: write
