@@ -1,0 +1,18 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: gale-assistant
+  namespace: sandbox
+  title: gale-assistant (sandbox)
+  description: "HR policy assistant"
+  tags: [ai-golden-paths, cpu-hr-assistant, sandbox]
+  annotations:
+    # Kubernetes and Topology plugins: everything in the app's namespace with its label.
+    backstage.io/kubernetes-namespace: agp-sbx-gale-assistant
+    backstage.io/kubernetes-label-selector: ai-golden-paths/app=gale-assistant
+    # Argo CD plugin (community, optional; decision 14).
+    argocd/app-selector: ai-golden-paths/app=gale-assistant,ai-golden-paths/environment=sandbox
+spec:
+  type: ai-application
+  lifecycle: experimental
+  owner: "group:default/team-a"
