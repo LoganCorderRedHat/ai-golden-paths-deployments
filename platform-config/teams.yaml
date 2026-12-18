@@ -1,0 +1,12 @@
+# Group membership for the CI ownership check (identity.membershipSource: file).
+# Must match the Developer Hub catalog (platform-config/catalog/org.yaml on the devhub-catalog branch).
+# Session 3 replaces both with Keycloak groups and users.
+users:
+  - ref: user:default/admin
+    github: LoganCorderRedHat
+  - ref: user:development/guest      # Developer Hub's guest sign-in (demo)
+groups:
+  - ref: group:default/team-a
+    members: [user:default/admin, user:development/guest]
+  - ref: group:default/platform-admins
+    members: []

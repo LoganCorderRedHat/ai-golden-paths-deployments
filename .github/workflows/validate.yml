@@ -1,0 +1,20 @@
+# Runs the AI Golden Paths validator, pinned to a commit of the template repository.
+# Changing the pin changes the policy, so this file is owned by platform administrators (CODEOWNERS).
+name: validate
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    uses: LoganCorderRedHat/OpenShift_AI_Golden_Paths/.github/workflows/validate-deployments.yml@c284bd261e5bf8a7afc2c5e26974bd4313c15fb9
+    with:
+      template-repository: LoganCorderRedHat/OpenShift_AI_Golden_Paths
+      template-ref: c284bd261e5bf8a7afc2c5e26974bd4313c15fb9
+    permissions:
+      contents: write          # auto-merge job only; the validate job runs read-only
+      pull-requests: write
