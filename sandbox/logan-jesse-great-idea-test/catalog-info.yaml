@@ -1,0 +1,18 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: logan-jesse-great-idea-test
+  namespace: sandbox
+  title: logan-jesse-great-idea-test (sandbox)
+  description: "HR policy assistant"
+  tags: [ai-golden-paths, cpu-hr-assistant, sandbox]
+  annotations:
+    # Kubernetes and Topology plugins: everything in the app's namespace with its label.
+    backstage.io/kubernetes-namespace: agp-sbx-logan-jesse-great-idea-test
+    backstage.io/kubernetes-label-selector: ai-golden-paths/app=logan-jesse-great-idea-test
+    # Argo CD plugin (community, optional; decision 14).
+    argocd/app-selector: ai-golden-paths/app=logan-jesse-great-idea-test,ai-golden-paths/environment=sandbox
+spec:
+  type: ai-application
+  lifecycle: experimental
+  owner: "group:default/team-a"
